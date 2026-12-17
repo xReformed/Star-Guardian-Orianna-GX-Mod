@@ -1,0 +1,29 @@
+// Nightfall — late-night comfort filter
+// Warm white point (less blue light), tamed bright pages, faint violet shadows.
+// No animation, so it costs almost nothing.
+
+uniform shader iChunk;
+uniform float2 iChunkSize;
+
+vec4 main(vec2 xy)
+{
+    vec2 uv  = xy / iChunkSize.xy;
+    vec4 src = iChunk.eval(xy);
+    vec3 col = src.rgb;
+
+    // 1. Cut blue light: shift white toward warm
+    col *= vec3(1.0, 0.88, 0.72);
+
+    // 2. Dim bright areas so white pages aren't glaring (dark areas untouched)
+    float luma = dot(col, vec3(0.299, 0.587, 0.114));
+    col *= mix(1.0, 0.78, smoothstep(0.5, 1.0, luma));   // 0.78 = how dim whites get
+
+    // 3. Faint violet lift in the shadows
+    col += vec3(0.04, 0.02, 0.06) * (1.0 - luma);
+
+    // 4. Gentle vignette
+    float vig = smoothstep(0.95, 0.35, length(uv - 0.5));
+    col *= mix(0.85, 1.0, vig);
+
+    return vec4(min(col, vec3(1.0)), src.a);
+}

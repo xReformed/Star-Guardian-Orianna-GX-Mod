@@ -1,0 +1,58 @@
+// Fallen Star — dark mode, pairs with the dark orchestral music
+// Cold violet grade, heavy vignette, slow embers rising along the edges.
+
+uniform shader iChunk;
+uniform float2 iChunkSize;
+uniform float iFrame;
+
+// If the embers move way too fast, iFrame is counting frames, not seconds:
+// change TIME_SCALE to 1.0 / 60.0  (= duration / steps from manifest.json)
+const float TIME_SCALE = 1.0;
+const float LOOP = 60.0;          // must match "duration" in manifest.json
+const float TAU = 6.2831853;
+const float RISE = 40.0;          // cells each ember rises per loop (whole number = seamless loop)
+
+float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+vec4 main(vec2 xy)
+{
+    float t  = iFrame * TIME_SCALE;
+    vec2 uv  = xy / iChunkSize.xy;
+    vec4 src = iChunk.eval(xy);
+    vec3 col = src.rgb;
+
+    // 1. Slight desaturation, then cold violet shadows / soft warm highlights
+    float luma = dot(col, vec3(0.299, 0.587, 0.114));
+    col = mix(col, vec3(luma), 0.2);
+    vec3 tint = mix(vec3(0.30, 0.22, 0.45), vec3(1.0, 0.92, 0.90), luma);
+    col = mix(col, col * tint * 1.25, 0.35);
+
+    // 2. Heavy vignette
+    float vig = smoothstep(0.80, 0.20, length(uv - 0.5));
+    col = mix(col * vec3(0.25, 0.18, 0.30), col, vig);
+
+    // 3. Rising embers (3 depth layers), edges only
+    vec3 embers = vec3(0.0);
+    for (int i = 0; i < 3; i++) {
+        float fi    = float(i);
+        float scale = 30.0 + fi * 18.0;                   // cell size per layer (px)
+
+        // y grows downward here, so adding time moves embers up
+        vec2 grid = xy / scale + vec2(0.0, t * RISE / LOOP);
+        vec2 cell = floor(grid);
+        float h   = hash(cell + fi * 13.0);
+
+        vec2 offset = (vec2(hash(cell + 3.1 + fi), hash(cell + 5.7 + fi)) - 0.5) * 0.4
+                    + vec2(sin(t * TAU * 8.0 / LOOP + h * TAU) * 0.15, 0.0);  // side drift
+        vec2 p = fract(grid) - 0.5 - offset;
+
+        float e       = smoothstep(0.12, 0.0, length(p)) * step(0.9, h);   // lower 0.9 = more embers
+        float flicker = 0.6 + 0.4 * sin(t * TAU * 48.0 / LOOP + h * 40.0);
+        embers += vec3(1.0, 0.5, 0.35) * e * flicker * (1.0 - fi * 0.25);
+    }
+    col += embers * (1.0 - vig);
+
+    return vec4(min(col, vec3(1.0)), src.a);
+}
