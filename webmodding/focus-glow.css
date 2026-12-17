@@ -1,15 +1,44 @@
-/* Star Guardian focus glow: pink caret + pulsing glow on any box you're typing in */
+/* ============================================================
+   Star Guardian Orianna — web styles (applied to all websites)
+   All effects only add color/glow; none change layout.
+   ============================================================ */
 
+/* 1. Focus glow: blue caret + pulsing glow on any box you're typing in */
 input:focus,
 textarea:focus,
 [contenteditable="true"]:focus {
   outline: none !important;
-  caret-color: #ff8fd8;
-  box-shadow: 0 0 0 2px #b48cff, 0 0 12px 2px rgba(255, 143, 216, 0.6) !important;
+  caret-color: #78c8ff;
+  box-shadow: 0 0 0 2px #5a85ff, 0 0 12px 2px rgba(120, 200, 255, 0.6) !important;
   animation: sg-star-pulse 1.8s ease-in-out infinite;
 }
 
 @keyframes sg-star-pulse {
-  0%, 100% { box-shadow: 0 0 0 2px #b48cff, 0 0 10px 2px rgba(255, 143, 216, 0.45); }
-  50%      { box-shadow: 0 0 0 2px #b48cff, 0 0 18px 4px rgba(255, 143, 216, 0.8); }
+  0%, 100% { box-shadow: 0 0 0 2px #5a85ff, 0 0 10px 2px rgba(120, 200, 255, 0.45); }
+  50%      { box-shadow: 0 0 0 2px #5a85ff, 0 0 18px 4px rgba(120, 200, 255, 0.8); }
 }
+
+/* 2. Text selection: star-blue highlight */
+::selection {
+  background: rgba(120, 200, 255, 0.45) !important;
+  color: #fff !important;
+}
+
+/* 3. Image hover glow (linked images): no movement, follows transparent shapes */
+a img { transition: filter 0.25s ease; }
+a:hover img { filter: drop-shadow(0 0 8px rgba(120, 200, 255, 0.55)) brightness(1.05); }
+
+/* 4. Button hover glow: shadow only, no layout changes */
+button { transition: box-shadow 0.2s ease; }
+button:hover { box-shadow: 0 0 0 1px rgba(120, 200, 255, 0.6), 0 0 10px rgba(120, 200, 255, 0.45); }
+
+/* 5. Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a1030; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #78c8ff, #3a6dff);
+  border-radius: 10px;
+  border: 2px solid #0a1030;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #a8dcff, #5a85ff); }
+::-webkit-scrollbar-corner { background: #0a1030; }
