@@ -32,6 +32,33 @@
 4. Click **Load unpacked mod folder** and select the `sg-orianna-gx` folder.
 5. Pick the wallpaper, theme, cursor and shader you want from the GX Mods settings.
 
+## Optional addon: click and typing sparkles
+
+If you want more effects, download the
+[Star Guardian Orianna GX Mod Addon](https://github.com/xReformed/sg-click-sparkles).
+It adds:
+
+- **Click sparkles:** a burst of blue stars wherever you click
+- **Typing sparkles:** a small twinkle on each letter as you type it
+- **On/off switches:** a toolbar popup with a switch for each effect
+
+The effects also work inside embedded parts of pages, such as comment boxes and video players,
+and turn themselves off when your system's "reduce motion" setting is on.
+
+To install it:
+
+1. Download or clone the addon:
+   ```
+   git clone https://github.com/xReformed/sg-click-sparkles.git
+   ```
+2. In `opera:extensions` (with **Developer mode** on), click **Load unpacked** and select the
+   `sg-click-sparkles` folder.
+3. Click the puzzle-piece icon at the top right of Opera GX and pin
+   **Star Guardian Orianna GX Mod Addon**. Click its star icon to switch effects on or off.
+
+See the [addon's README](https://github.com/xReformed/sg-click-sparkles#readme) for settings
+you can adjust.
+
 ## Project structure
 
 ```
