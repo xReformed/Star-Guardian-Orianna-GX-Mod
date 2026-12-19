@@ -1,4 +1,4 @@
-// Fallen Star — dark mode, pairs with the dark orchestral music
+// Fallen Star — dark mode
 // Cold violet grade, heavy vignette, slow embers rising along the edges.
 
 uniform shader iChunk;

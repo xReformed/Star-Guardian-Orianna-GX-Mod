@@ -67,13 +67,10 @@ sg-orianna-gx/
 ├── icon_512.png     # Mod icon
 ├── app_icon/        # Browser app icon
 ├── cursor/          # Neon Arrow cursor and its preview
-├── fonts/           # Nunito font files and their license (OFL.txt)
+├── fonts/           # Nunito SemiBold font and its license (OFL.txt)
 ├── shader/          # Starlight, Nightfall and Fallen Star shaders
 ├── wallpaper/       # Dark (animated) and light wallpapers
-├── webmodding/      # focus-glow.css, applied to all websites
-├── keyboard/        # Keyboard sounds from the template (not used yet)
-├── music/           # Background music from the template (not used yet)
-└── sound/           # Browser sounds from the template (not used yet)
+└── webmodding/      # focus-glow.css, applied to all websites
 ```
 
 To change what the mod loads, edit `manifest.json`.
